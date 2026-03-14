@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Marketing Onboarding - Prezentace</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.3);
+            font-weight: 500;
+        }
+
+        /* Slide 1 - Title */
+        .slide-1 {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 1.8rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            margin-bottom: 60px;
+        }
+
+        .slide-1 .brand {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Slide 2 - Problem */
+        .slide-2 {
+            background: linear-gradient(180deg, #1a0a0a 0%, #0f0f1a 100%);
+        }
+
+        .slide-2 h2 {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 50px;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 700px;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .problem-item::before {
+            content: '✕';
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Slide 3 - Solution */
+        .slide-3 {
+            background: linear-gradient(135deg, #0a1a0a 0%, #0f0f1a 100%);
+        }
+
+        .slide-3 h2 {
+            font-size: 2.8rem;
+            color: #4ade80;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+        }
+
+        .phase-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .phase-number {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .phase-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .phase-time {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .solution-footer {
+            margin-top: 50px;
+            padding: 25px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* Phase slides */
+        .phase-slide {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        }
+
+        .phase-slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .phase-slide .phase-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+        }
+
+        .phase-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+        }
+
+        .phase-questions, .phase-output {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .phase-questions h3, .phase-output h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .phase-questions ul {
+            list-style: none;
+        }
+
+        .phase-questions li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .phase-questions li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .phase-output-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .phase-output-item::before {
+            content: '✓';
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        /* Slide 8 - Master Prompt */
+        .slide-8 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+        }
+
+        .slide-8 h2 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 50px;
+        }
+
+        .prompt-preview {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 700px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .prompt-preview pre {
+            color: #8b949e;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .prompt-preview .highlight {
+            color: #58a6ff;
+        }
+
+        .prompt-preview .comment {
+            color: #6e7681;
+        }
+
+        .prompt-tagline {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Slide 9 - Implementation */
+        .slide-9 {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a0a1a 100%);
+        }
+
+        .slide-9 h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        .impl-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+        }
+
+        .impl-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .impl-card .letter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .impl-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .impl-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+        }
+
+        /* Slide 10 - For whom */
+        .slide-10 {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        }
+
+        .slide-10 h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .for-whom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 900px;
+        }
+
+        .yes-box, .no-box {
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .yes-box {
+            background: rgba(74, 222, 128, 0.1);
+            border: 2px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .no-box {
+            background: rgba(255, 107, 107, 0.1);
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .yes-box h3 {
+            color: #4ade80;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+        }
+
+        .no-box h3 {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+        }
+
+        .yes-box ul, .no-box ul {
+            list-style: none;
+        }
+
+        .yes-box li, .no-box li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Slide 11 - Tips */
+        .slide-11 {
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f0f1a 100%);
+        }
+
+        .slide-11 h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .tips-list {
+            max-width: 800px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .tip-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            min-width: 40px;
+        }
+
+        .tip-text {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* Slide 12 - CTA */
+        .slide-12 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+            text-align: center;
+        }
+
+        .slide-12 h2 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .slide-12 p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-footer {
+            margin-top: 50px;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        @media print {
+            .slide { page-break-after: always; min-height: 100vh; }
+            .nav-dots { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-dots">
+        <div class="nav-dot" onclick="document.querySelector('.slide-1').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-2').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-3').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-4').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-5').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-6').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-7').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-8').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-9').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-10').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-11').scrollIntoView()"></div>
+        <div class="nav-dot" onclick="document.querySelector('.slide-12').scrollIntoView()"></div>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide slide-1">
+        <h1>AI Marketing Onboarding</h1>
+        <p class="subtitle">Jak naučit AI mluvit vaším hlasem</p>
+        <p class="brand">Prodej.se</p>
+        <span class="slide-number">01</span>
+    </div>
+
+    <!-- Slide 2: Problem -->
+    <div class="slide slide-2">
+        <h2>"Používáte AI, ale pořád to nezní jako vy"</h2>
+        <div class="problem-list">
+            <div class="problem-item">ChatGPT umí psát, ale nezná váš byznys</div>
+            <div class="problem-item">Každý prompt začínáte od nuly</div>
+            <div class="problem-item">Výstupy jsou generické, musíte vše přepisovat</div>
+            <div class="problem-item">Chybí vám SYSTÉM</div>
+        </div>
+        <span class="slide-number">02</span>
+    </div>
+
+    <!-- Slide 3: Solution -->
+    <div class="slide slide-3">
+        <h2>4 fáze k personalizovanému AI asistentovi</h2>
+        <div class="phases">
+            <div class="phase-card">
+                <div class="phase-number">1️⃣</div>
+                <div class="phase-title">Byznys DNA</div>
+                <div class="phase-time">5 minut</div>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">2️⃣</div>
+                <div class="phase-title">Klient & Positioning</div>
+                <div class="phase-time">5 minut</div>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">3️⃣</div>
+                <div class="phase-title">Brand Voice</div>
+                <div class="phase-time">5 minut</div>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">4️⃣</div>
+                <div class="phase-title">Content Strategie</div>
+                <div class="phase-time">5 minut</div>
+            </div>
+        </div>
+        <div class="solution-footer">→ Na konci: Master Prompt pro vaše AI</div>
+        <span class="slide-number">03</span>
+    </div>
+
+    <!-- Slide 4: Phase 1 -->
+    <div class="slide slide-4 phase-slide">
+        <h2 style="color: #667eea;">Fáze 1: Byznys DNA</h2>
+        <p class="phase-subtitle">Pochopíme CO děláte a PROČ</p>
+        <div class="phase-content">
+            <div class="phase-questions">
+                <h3>📝 Otázky</h3>
+                <ul>
+                    <li>Jak byste vysvětlili svůj byznys taxikáři?</li>
+                    <li>Proč si vás vybírají místo konkurence?</li>
+                    <li>Co je váš největší problém teď?</li>
+                    <li>Co by vás opravňovalo zdvojnásobit ceny?</li>
+                </ul>
+            </div>
+            <div class="phase-output">
+                <h3>🎯 Výstup</h3>
+                <div class="phase-output-item">Byznys profil</div>
+                <div class="phase-output-item">Unique Value Proposition</div>
+                <div class="phase-output-item">Hypotéza ideálního klienta</div>
+            </div>
+        </div>
+        <span class="slide-number">04</span>
+    </div>
+
+    <!-- Slide 5: Phase 2 -->
+    <div class="slide slide-5 phase-slide">
+        <h2 style="color: #764ba2;">Fáze 2: Klient & Positioning</h2>
+        <p class="phase-subtitle">Zjistíme KOMU pomáháte</p>
+        <div class="phase-content">
+            <div class="phase-questions">
+                <h3>📝 Otázky</h3>
+                <ul>
+                    <li>Kdo byl váš nejlepší klient za poslední rok?</li>
+                    <li>Jaký problém řeší, když k vám přijde?</li>
+                    <li>Co už zkusil předtím?</li>
+                    <li>Čím se lišíte od konkurence?</li>
+                </ul>
+            </div>
+            <div class="phase-output">
+                <h3>🎯 Výstup</h3>
+                <div class="phase-output-item">Detailní persona</div>
+                <div class="phase-output-item">Positioning Statement</div>
+                <div class="phase-output-item">Před/Po transformace</div>
+            </div>
+        </div>
+        <span class="slide-number">05</span>
+    </div>
+
+    <!-- Slide 6: Phase 3 -->
+    <div class="slide slide-6 phase-slide">
+        <h2 style="color: #f093fb;">Fáze 3: Brand Voice & Vizuál</h2>
+        <p class="phase-subtitle">Definujeme JAK mluvíte</p>
+        <div class="phase-content">
+            <div class="phase-questions">
+                <h3>📝 Otázky</h3>
+                <ul>
+                    <li>Jaký typ osobnosti je vaše značka?</li>
+                    <li>Jaká 3 slova vás MUSÍ popisovat?</li>
+                    <li>Jaká 3 slova vás NESMÍ popisovat?</li>
+                    <li>Jaké typické fráze používáte?</li>
+                </ul>
+            </div>
+            <div class="phase-output">
+                <h3>🎯 Výstup</h3>
+                <div class="phase-output-item">Tone of Voice Guide</div>
+                <div class="phase-output-item">Slovník značky</div>
+                <div class="phase-output-item">Vizuální směr</div>
+            </div>
+        </div>
+        <span class="slide-number">06</span>
+    </div>
+
+    <!-- Slide 7: Phase 4 -->
+    <div class="slide slide-7 phase-slide">
+        <h2 style="color: #4ade80;">Fáze 4: Content Strategie</h2>
+        <p class="phase-subtitle">Naplánujeme CO tvořit</p>
+        <div class="phase-content">
+            <div class="phase-questions">
+                <h3>📝 Otázky</h3>
+                <ul>
+                    <li>Kde chcete být vidět?</li>
+                    <li>Kolik času máte na tvorbu obsahu?</li>
+                    <li>Jaký typ obsahu vám jde nejlépe?</li>
+                    <li>Jaké otázky vám klienti pokládají nejčastěji?</li>
+                </ul>
+            </div>
+            <div class="phase-output">
+                <h3>🎯 Výstup</h3>
+                <div class="phase-output-item">Content Pillars</div>
+                <div class="phase-output-item">Content Mix</div>
+                <div class="phase-output-item">10 nápadů na první týden</div>
+            </div>
+        </div>
+        <span class="slide-number">07</span>
+    </div>
+
+    <!-- Slide 8: Master Prompt -->
+    <div class="slide slide-8">
+        <h2>Váš osobní AI asistent</h2>
+        <div class="prompt-preview">
+            <pre><span class="comment"># MASTER PROMPT: [VAŠE FIRMA]</span>
+
+<span class="highlight">## KDO JSEM</span>
+Jsi AI asistent pro [značka]...
+- Co děláme: [jednověté shrnutí]
+- Pro koho: [persona]
+- Unique value: [proč my]
+
+<span class="highlight">## JAK KOMUNIKUJI</span>
+- Klíčová slova: [3 slova]
+- Zakázaná slova: [3 slova]
+- Příklady tónu: [...]
+
+<span class="highlight">## CO TVOŘÍM</span>
+- Kanály: [kde]
+- Témata: [content pillars]
+- Formáty: [co funguje]</pre>
+        </div>
+        <p class="prompt-tagline">Jeden prompt. Tisíc použití.</p>
+        <span class="slide-number">08</span>
+    </div>
+
+    <!-- Slide 9: Implementation -->
+    <div class="slide slide-9">
+        <h2>3 způsoby implementace</h2>
+        <div class="impl-cards">
+            <div class="impl-card">
+                <div class="letter">A</div>
+                <h3>Chatbot</h3>
+                <p>Konverzační rozhraní, otázky jedna po druhé, AI generuje po každé fázi</p>
+            </div>
+            <div class="impl-card">
+                <div class="letter">B</div>
+                <h3>Formulář</h3>
+                <p>Typeform/Tally, logic jumps podle odpovědí, email s outputem</p>
+            </div>
+            <div class="impl-card">
+                <div class="letter">C</div>
+                <h3>Workshop</h3>
+                <p>4×15 min session s facilitátorem, live validace</p>
+            </div>
+        </div>
+        <span class="slide-number">09</span>
+    </div>
+
+    <!-- Slide 10: For whom -->
+    <div class="slide slide-10">
+        <h2>Je to pro vás?</h2>
+        <div class="for-whom">
+            <div class="yes-box">
+                <h3>✅ ANO pokud</h3>
+                <ul>
+                    <li>Chcete konzistentní obsah</li>
+                    <li>Používáte AI, ale nezní to jako vy</li>
+                    <li>Nemáte čas na marketing</li>
+                    <li>Chcete automatizaci bez agentury</li>
+                </ul>
+            </div>
+            <div class="no-box">
+                <h3>❌ NE pokud</h3>
+                <ul>
+                    <li>Nemáte jasný produkt/službu</li>
+                    <li>Nepotřebujete obsah</li>
+                    <li>Hledáte TV kampaň za miliony</li>
+                </ul>
+            </div>
+        </div>
+        <span class="slide-number">10</span>
+    </div>
+
+    <!-- Slide 11: Tips -->
+    <div class="slide slide-11">
+        <h2>Tipy pro implementaci</h2>
+        <div class="tips-list">
+            <div class="tip-item">
+                <span class="tip-number">1</span>
+                <span class="tip-text">Nezačínejte vším najednou — první fáze pod 5 minut</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-number">2</span>
+                <span class="tip-text">Ukazujte hodnotu hned — po každé fázi klient dostane output</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-number">3</span>
+                <span class="tip-text">Feedback loops — "Sedí to?" není zdvořilost, je to validace</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-number">4</span>
+                <span class="tip-text">Iterujte — master prompt se bude měnit, to je OK</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-number">5</span>
+                <span class="tip-text">Sbírejte příklady — reálné texty klienta > teorie</span>
+            </div>
+        </div>
+        <span class="slide-number">11</span>
+    </div>
+
+    <!-- Slide 12: CTA -->
+    <div class="slide slide-12">
+        <h2>Připraveni začít?</h2>
+        <p>Napište nám a řekneme vám, která varianta má smysl pro vás.</p>
+        <a href="https://prodej.se" class="cta-button">prodej.se</a>
+        <p class="cta-footer">Bez závazků. Jen si zjistíme, jestli si rozumíme.</p>
+        <span class="slide-number">12</span>
+    </div>
+
+    <script>
+        // Update active nav dot on scroll
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+    </script>
+</body>
+</html>
